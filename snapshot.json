@@ -1,9 +1,9 @@
 {
   "automaticTrading": false,
   "failureLayer": {
-    "asOf": "2026-11-28",
+    "asOf": "2026-12-03",
     "nextCheck": "2027-01-01",
-    "openDrawdown": -0.2036,
+    "openDrawdown": -0.1615,
     "q1": {
       "met": false,
       "misses": 0,
@@ -12,7 +12,7 @@
     "q2": {
       "met": false,
       "need": 8.25,
-      "score": 1.33
+      "score": 3.27
     },
     "q3": {
       "firstCheck": "2027-01-01",
@@ -24,23 +24,23 @@
     "status": "NORMAL",
     "version": 2
   },
-  "generatedAtUtc": "2026-12-01T11:56:09.979949+00:00",
+  "generatedAtUtc": "2026-12-03T22:09:41.418183+00:00",
   "livePitCertified": false,
   "markets": {
     "TW": {
       "calendarExceptionResearch": false,
       "currentVerification": "NOT_BOOTSTRAPPED",
-      "dataAsOf": "2026-12-01",
+      "dataAsOf": "2026-12-03",
       "etf": "00631L",
       "etfPrice": {
-        "asOf": "2026-12-01",
-        "lastClose": 28.34
+        "asOf": "2026-12-03",
+        "lastClose": 29.02
       },
       "formalAlarm": "NOT_CERTIFIED",
       "index": "TW50",
       "indexPrice": {
-        "asOf": "2026-12-01",
-        "lastClose": 39072.68
+        "asOf": "2026-12-03",
+        "lastClose": 39542.7
       },
       "lagTradingSessions": 0,
       "observationPolicy": "S0",
@@ -50,163 +50,163 @@
       "performance": {
         "B100": {
           "10Y": {
-            "cagr": 0.37862942,
+            "cagr": 0.38560423,
             "mdd": -0.55143668
           },
           "1Y": {
-            "cagr": 0.90488645,
+            "cagr": 0.90435762,
             "mdd": -0.49295775
           },
           "3Y": {
-            "cagr": 0.63044483,
+            "cagr": 0.64450668,
             "mdd": -0.55143668
           },
           "5Y": {
-            "cagr": 0.35724713,
+            "cagr": 0.35931022,
             "mdd": -0.55143668
           },
           "FULL": {
-            "cagr": 0.32816145,
+            "cagr": 0.3305977,
             "mdd": -0.55143668
           },
           "OOS": {
-            "cagr": 0.42305068,
+            "cagr": 0.42753742,
             "mdd": -0.55143668
           }
         },
         "B50": {
           "10Y": {
-            "cagr": 0.21188897,
+            "cagr": 0.2150069,
             "mdd": -0.29950405
           },
           "1Y": {
-            "cagr": 0.47005179,
+            "cagr": 0.46441887,
             "mdd": -0.25693667
           },
           "3Y": {
-            "cagr": 0.32000305,
+            "cagr": 0.32496135,
             "mdd": -0.29950405
           },
           "5Y": {
-            "cagr": 0.20047049,
+            "cagr": 0.20096398,
             "mdd": -0.29950405
           },
           "FULL": {
-            "cagr": 0.1848031,
+            "cagr": 0.18570467,
             "mdd": -0.29950405
           },
           "OOS": {
-            "cagr": 0.24170771,
+            "cagr": 0.24331321,
             "mdd": -0.29950405
           }
         },
         "B70": {
           "10Y": {
-            "cagr": 0.28527706,
+            "cagr": 0.28985028,
             "mdd": -0.40526991
           },
           "1Y": {
-            "cagr": 0.65227812,
+            "cagr": 0.64684943,
             "mdd": -0.35370837
           },
           "3Y": {
-            "cagr": 0.44622576,
+            "cagr": 0.454235,
             "mdd": -0.40526991
           },
           "5Y": {
-            "cagr": 0.2693014,
+            "cagr": 0.2702569,
             "mdd": -0.40526991
           },
           "FULL": {
-            "cagr": 0.24803529,
+            "cagr": 0.24946484,
             "mdd": -0.40526991
           },
           "OOS": {
-            "cagr": 0.32357133,
+            "cagr": 0.32616015,
             "mdd": -0.40526991
           }
         },
         "S0": {
           "10Y": {
-            "cagr": 0.38853668,
+            "cagr": 0.39776743,
             "mdd": -0.49295775
           },
           "1Y": {
-            "cagr": 0.90488645,
+            "cagr": 0.93459687,
             "mdd": -0.49295775
           },
           "3Y": {
-            "cagr": 0.61657793,
+            "cagr": 0.63909244,
             "mdd": -0.49295775
           },
           "5Y": {
-            "cagr": 0.41545628,
+            "cagr": 0.4220791,
             "mdd": -0.49295775
           },
           "FULL": {
-            "cagr": 0.34112949,
+            "cagr": 0.3453343,
             "mdd": -0.49295775
           },
           "OOS": {
-            "cagr": 0.49804182,
+            "cagr": 0.50612727,
             "mdd": -0.49295775
           }
         },
         "S50": {
           "10Y": {
-            "cagr": 0.38556188,
+            "cagr": 0.39367784,
             "mdd": -0.49295775
           },
           "1Y": {
-            "cagr": 0.90488645,
+            "cagr": 0.91948477,
             "mdd": -0.49295775
           },
           "3Y": {
-            "cagr": 0.62504875,
+            "cagr": 0.64338758,
             "mdd": -0.49295775
           },
           "5Y": {
-            "cagr": 0.38852171,
+            "cagr": 0.39283342,
             "mdd": -0.49295775
           },
           "FULL": {
-            "cagr": 0.33688955,
+            "cagr": 0.340214,
             "mdd": -0.49295775
           },
           "OOS": {
-            "cagr": 0.46288552,
+            "cagr": 0.46914379,
             "mdd": -0.49295775
           }
         }
       },
       "researchAvailable": true,
       "stairSignal": {
-        "asOf": "2026-12-01",
-        "close": 39072.68,
+        "asOf": "2026-12-03",
+        "close": 39542.7,
         "mode": "FROZEN_HISTORICAL_RESEARCH_ONLY",
         "nextPivotEstimate": 37520.29,
         "pivot": 39939.72,
         "pivotCheck": "FROZEN_MATCHES_MASTER",
         "riskClose": true,
         "targetEquity": 0.0,
-        "transition": "ENTER_RISK"
+        "transition": "NO_NEW_TRANSITION"
       },
       "verifiedCurrent": null
     },
     "US": {
       "calendarExceptionResearch": false,
       "currentVerification": "NOT_BOOTSTRAPPED",
-      "dataAsOf": "2026-11-30",
+      "dataAsOf": "2026-12-03",
       "etf": "QLD",
       "etfPrice": {
-        "asOf": "2026-11-30",
-        "lastClose": 73.35
+        "asOf": "2026-12-03",
+        "lastClose": 76.45
       },
       "formalAlarm": "NOT_CERTIFIED",
       "index": "NASDAQ100",
       "indexPrice": {
-        "asOf": "2026-11-30",
-        "lastClose": 27065.4297
+        "asOf": "2026-12-03",
+        "lastClose": 27610.9922
       },
       "lagTradingSessions": 0,
       "observationPolicy": "S50",
@@ -216,145 +216,145 @@
       "performance": {
         "B100": {
           "10Y": {
-            "cagr": 0.30328054,
+            "cagr": 0.31094728,
             "mdd": -0.63684475
           },
           "1Y": {
-            "cagr": 0.0296465,
+            "cagr": 0.05186363,
             "mdd": -0.36965364
           },
           "3Y": {
-            "cagr": 0.29056462,
+            "cagr": 0.3147756,
             "mdd": -0.42290013
           },
           "5Y": {
-            "cagr": 0.11142122,
+            "cagr": 0.13311797,
             "mdd": -0.63395226
           },
           "FULL": {
-            "cagr": 0.23487415,
+            "cagr": 0.23727124,
             "mdd": -0.83128869
           },
           "OOS": {
-            "cagr": 0.25181321,
+            "cagr": 0.25898966,
             "mdd": -0.63684475
           }
         },
         "B50": {
           "10Y": {
-            "cagr": 0.16869571,
+            "cagr": 0.17224907,
             "mdd": -0.35448988
           },
           "1Y": {
-            "cagr": 0.01508213,
+            "cagr": 0.02503974,
             "mdd": -0.21607052
           },
           "3Y": {
-            "cagr": 0.15032281,
+            "cagr": 0.16156098,
             "mdd": -0.22054919
           },
           "5Y": {
-            "cagr": 0.08228123,
+            "cagr": 0.09279064,
             "mdd": -0.35187001
           },
           "FULL": {
-            "cagr": 0.13891587,
+            "cagr": 0.14003513,
             "mdd": -0.52606293
           },
           "OOS": {
-            "cagr": 0.14833748,
+            "cagr": 0.1516654,
             "mdd": -0.35448988
           }
         },
         "B70": {
           "10Y": {
-            "cagr": 0.22746814,
+            "cagr": 0.23262343,
             "mdd": -0.47588927
           },
           "1Y": {
-            "cagr": 0.0209588,
+            "cagr": 0.03559475,
             "mdd": -0.28334006
           },
           "3Y": {
-            "cagr": 0.20750215,
+            "cagr": 0.22374166,
             "mdd": -0.30359168
           },
           "5Y": {
-            "cagr": 0.10128825,
+            "cagr": 0.11628925,
             "mdd": -0.47293386
           },
           "FULL": {
-            "cagr": 0.18369051,
+            "cagr": 0.18531066,
             "mdd": -0.67106012
           },
           "OOS": {
-            "cagr": 0.19617646,
+            "cagr": 0.20100778,
             "mdd": -0.47588927
           }
         },
         "S0": {
           "10Y": {
-            "cagr": 0.22978951,
+            "cagr": 0.23669686,
             "mdd": -0.58294805
           },
           "1Y": {
-            "cagr": -0.08841771,
+            "cagr": -0.08764149,
             "mdd": -0.39918462
           },
           "3Y": {
-            "cagr": 0.22697991,
+            "cagr": 0.24129148,
             "mdd": -0.39918462
           },
           "5Y": {
-            "cagr": 0.07351714,
+            "cagr": 0.08992623,
             "mdd": -0.57962629
           },
           "FULL": {
-            "cagr": 0.19419496,
+            "cagr": 0.19531195,
             "mdd": -0.58294805
           },
           "OOS": {
-            "cagr": 0.17579328,
+            "cagr": 0.179069,
             "mdd": -0.58294805
           }
         },
         "S50": {
           "10Y": {
-            "cagr": 0.26956839,
+            "cagr": 0.27687133,
             "mdd": -0.60092018
           },
           "1Y": {
-            "cagr": -0.03057592,
+            "cagr": -0.01970948,
             "mdd": -0.38337593
           },
           "3Y": {
-            "cagr": 0.25913961,
+            "cagr": 0.27830747,
             "mdd": -0.38337593
           },
           "5Y": {
-            "cagr": 0.09565094,
+            "cagr": 0.11472758,
             "mdd": -0.59774156
           },
           "FULL": {
-            "cagr": 0.22409708,
+            "cagr": 0.2258565,
             "mdd": -0.65530468
           },
           "OOS": {
-            "cagr": 0.2173616,
+            "cagr": 0.22254921,
             "mdd": -0.60092018
           }
         }
       },
       "researchAvailable": true,
       "stairSignal": {
-        "asOf": "2026-11-30",
-        "close": 27065.43,
+        "asOf": "2026-12-03",
+        "close": 27610.99,
         "mode": "FROZEN_HISTORICAL_RESEARCH_ONLY",
-        "nextPivotEstimate": 28135.92,
-        "pivot": 29727.3,
+        "nextPivotEstimate": 26870.07,
+        "pivot": 28135.92,
         "pivotCheck": "FROZEN_MATCHES_MASTER",
-        "riskClose": false,
-        "targetEquity": 1.0,
+        "riskClose": true,
+        "targetEquity": 0.5,
         "transition": "NO_NEW_TRANSITION"
       },
       "verifiedCurrent": null
@@ -376,5 +376,5 @@
       "S0": 0.8069
     }
   },
-  "snapshotId": "aca46cdf46e87101407adb8e"
+  "snapshotId": "338ee8fee15600072ca28778"
 }
