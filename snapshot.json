@@ -1,9 +1,9 @@
 {
   "automaticTrading": false,
   "failureLayer": {
-    "asOf": "2026-12-19",
+    "asOf": "2026-12-22",
     "nextCheck": "2027-01-01",
-    "openDrawdown": -0.2268,
+    "openDrawdown": -0.2032,
     "q1": {
       "met": false,
       "misses": 0,
@@ -24,165 +24,165 @@
     "status": "NORMAL",
     "version": 2
   },
-  "generatedAtUtc": "2026-12-22T03:58:06.243179+00:00",
+  "generatedAtUtc": "2026-12-22T10:10:02.235837+00:00",
   "livePitCertified": false,
   "markets": {
     "TW": {
       "calendarExceptionResearch": false,
       "currentVerification": "NOT_BOOTSTRAPPED",
-      "dataAsOf": "2026-12-21",
+      "dataAsOf": "2026-12-22",
       "etf": "00631L",
       "etfPrice": {
-        "asOf": "2026-12-21",
-        "lastClose": 25.51
+        "asOf": "2026-12-22",
+        "lastClose": 24.16
       },
       "formalAlarm": "NOT_CERTIFIED",
       "index": "TW50",
       "indexPrice": {
-        "asOf": "2026-12-21",
-        "lastClose": 37025.75
+        "asOf": "2026-12-22",
+        "lastClose": 36060.69
       },
-      "lagTradingSessions": 1,
+      "lagTradingSessions": 0,
       "observationPolicy": "S0",
-      "observationStatus": "DELAYED_ASOF_OBSERVATION",
+      "observationStatus": "LATEST_ASOF_OBSERVATION",
       "ownerObservedPolicy": null,
       "ownerObservedRevision": null,
       "performance": {
         "B100": {
           "10Y": {
-            "cagr": 0.36518015,
+            "cagr": 0.36091593,
             "mdd": -0.55143668
           },
           "1Y": {
-            "cagr": 0.62189728,
+            "cagr": 0.53397485,
             "mdd": -0.49510623
           },
           "3Y": {
-            "cagr": 0.56740056,
+            "cagr": 0.53749882,
             "mdd": -0.55143668
           },
           "5Y": {
-            "cagr": 0.32117237,
+            "cagr": 0.30641311,
             "mdd": -0.55143668
           },
           "FULL": {
-            "cagr": 0.31501673,
+            "cagr": 0.30906057,
             "mdd": -0.55143668
           },
           "OOS": {
-            "cagr": 0.39784523,
+            "cagr": 0.38680166,
             "mdd": -0.55143668
           }
         },
         "B50": {
           "10Y": {
-            "cagr": 0.20716058,
+            "cagr": 0.20620188,
             "mdd": -0.29950405
           },
           "1Y": {
-            "cagr": 0.36275933,
+            "cagr": 0.33285894,
             "mdd": -0.25805649
           },
           "3Y": {
-            "cagr": 0.2981938,
+            "cagr": 0.28824578,
             "mdd": -0.29950405
           },
           "5Y": {
-            "cagr": 0.18660401,
+            "cagr": 0.18133944,
             "mdd": -0.29950405
           },
           "FULL": {
-            "cagr": 0.17968433,
+            "cagr": 0.17757067,
             "mdd": -0.29950405
           },
           "OOS": {
-            "cagr": 0.23192202,
+            "cagr": 0.22805875,
             "mdd": -0.29950405
           }
         },
         "B70": {
           "10Y": {
-            "cagr": 0.27762476,
+            "cagr": 0.27570215,
             "mdd": -0.40526991
           },
           "1Y": {
-            "cagr": 0.48338811,
+            "cagr": 0.43412707,
             "mdd": -0.35524996
           },
           "3Y": {
-            "cagr": 0.41075129,
+            "cagr": 0.39434224,
             "mdd": -0.40526991
           },
           "5Y": {
-            "cagr": 0.24767917,
+            "cagr": 0.23923921,
             "mdd": -0.40526991
           },
           "FULL": {
-            "cagr": 0.24010967,
+            "cagr": 0.23671756,
             "mdd": -0.40526991
           },
           "OOS": {
-            "cagr": 0.30835746,
+            "cagr": 0.30210233,
             "mdd": -0.40526991
           }
         },
         "S0": {
           "10Y": {
-            "cagr": 0.39502845,
+            "cagr": 0.39825401,
             "mdd": -0.49295775
           },
           "1Y": {
-            "cagr": 0.87526794,
+            "cagr": 0.87204037,
             "mdd": -0.49295775
           },
           "3Y": {
-            "cagr": 0.63082429,
+            "cagr": 0.62896346,
             "mdd": -0.49295775
           },
           "5Y": {
-            "cagr": 0.41828522,
+            "cagr": 0.41777717,
             "mdd": -0.49295775
           },
           "FULL": {
-            "cagr": 0.34371518,
+            "cagr": 0.34362567,
             "mdd": -0.49295775
           },
           "OOS": {
-            "cagr": 0.50177099,
+            "cagr": 0.50153115,
             "mdd": -0.49295775
           }
         },
         "S50": {
           "10Y": {
-            "cagr": 0.38237247,
+            "cagr": 0.38213046,
             "mdd": -0.49295775
           },
           "1Y": {
-            "cagr": 0.74863027,
+            "cagr": 0.70308642,
             "mdd": -0.49295775
           },
           "3Y": {
-            "cagr": 0.60174022,
+            "cagr": 0.58672164,
             "mdd": -0.49295775
           },
           "5Y": {
-            "cagr": 0.37203971,
+            "cagr": 0.36474964,
             "mdd": -0.49295775
           },
           "FULL": {
-            "cagr": 0.33181979,
+            "cagr": 0.32901188,
             "mdd": -0.49295775
           },
           "OOS": {
-            "cagr": 0.45220573,
+            "cagr": 0.44682736,
             "mdd": -0.49295775
           }
         }
       },
       "researchAvailable": true,
       "stairSignal": {
-        "asOf": "2026-12-21",
-        "close": 37025.75,
+        "asOf": "2026-12-22",
+        "close": 36060.69,
         "mode": "FROZEN_HISTORICAL_RESEARCH_ONLY",
         "nextPivotEstimate": 37209.68,
         "pivot": 39939.72,
@@ -208,9 +208,9 @@
         "asOf": "2026-12-21",
         "lastClose": 27897.916
       },
-      "lagTradingSessions": 0,
+      "lagTradingSessions": 1,
       "observationPolicy": "S50",
-      "observationStatus": "LATEST_ASOF_OBSERVATION",
+      "observationStatus": "DELAYED_ASOF_OBSERVATION",
       "ownerObservedPolicy": null,
       "ownerObservedRevision": null,
       "performance": {
@@ -376,5 +376,5 @@
       "S0": 0.9091
     }
   },
-  "snapshotId": "196778fd18f7b4ee584404ff"
+  "snapshotId": "ededd6abdd37a6c537d3eece"
 }
