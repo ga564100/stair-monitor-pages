@@ -3,9 +3,276 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<title>網站暫停服務</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:700 24px/1.6 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color-scheme:light dark}</style>
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="claude:search" content="階梯警報器：台股 00631L 與美股 QQQ／QLD／TQQQ 目前該持有什麼、下一個交易日要不要動、資料是否最新">
+<title>階梯警報器</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#fff;--ink:#000;--gray:#5b5f66;--red:#d7262e;--red2:#a3151d;--red3:#6f0b12;--green:#0b7a5b;--yellow:#ffd400;--seam:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f11;--ink:#fff;--gray:#a4a8af;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0f11;--ink:#fff;--gray:#a4a8af;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:-4px;box-shadow:0 0 0 2px #000}
+.gray{color:var(--gray)}
+
+#first{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+#failed{background:var(--yellow);color:#000;padding:12px 16px;font-weight:900;font-size:26px;line-height:1.35;text-align:center;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+#stale{background:#000;color:var(--yellow);padding:10px 16px;font-weight:900;font-size:19px;line-height:1.4}
+#stale small{display:block;font-size:13px;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 16px;height:40px;flex:none}
+.top h1{font-size:15px;font-weight:900}
+.top p{font-size:13px;color:var(--gray)}
+#zones{flex:1;display:grid;grid-template-rows:minmax(300px,1fr) minmax(300px,1fr);gap:6px}
+.zone{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{background:var(--yellow);color:#000;padding:8px 16px;flex:none}
+.bar strong{display:block;font-size:22px;font-weight:900;line-height:1.3;text-wrap:balance}
+.bar span{display:block;font-size:12px}
+.field{flex:1;position:relative;min-height:0}
+.blocks{position:absolute;inset:0;display:flex;flex-direction:column;gap:2px;background:var(--seam)}
+.block{flex-basis:0;flex-shrink:1;min-height:0;display:flex;align-items:flex-end;padding:0 16px;color:#fff;font-weight:900;font-size:18px;line-height:24px}
+.block span{padding-bottom:8px}
+.block.thin{align-items:center;font-size:15px;line-height:18px}
+.block.thin span{padding:0}
+.hold{background:var(--red)}.hold2{background:var(--red2)}.hold3{background:var(--red3)}.cash{background:var(--green)}
+.say{position:absolute;left:0;right:0;top:0;padding:10px 16px 0;color:#fff;pointer-events:none}
+.say h2{font-size:15px;font-weight:700;line-height:1.3}
+.status{font-size:clamp(46px,13vw,60px);font-weight:900;line-height:1.14;white-space:nowrap}
+.quiet{font-size:18px;font-weight:700;line-height:1.35}
+.meta{font-size:12px;line-height:1.5}
+.missing{flex:1;border:3px solid var(--ink);margin:0 16px 8px;padding:14px;display:flex;flex-direction:column;justify-content:center}
+.missing .status{font-size:42px}
+.grow .blocks{animation:grow .4s ease-out both}
+@keyframes grow{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce){.grow .blocks{animation:none}}
+
+main,footer{max-width:1120px;margin:0 auto;padding:0 16px}
+section{border-top:8px solid var(--ink);margin-top:48px;padding-top:14px}
+section>h2{font-size:30px;font-weight:900;line-height:1.3}
+.verdict{font-size:21px;font-weight:900;line-height:1.45;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.big{font-size:96px;font-weight:900;line-height:1.15;margin-top:6px}
+.big.FAILED{display:inline-block;background:var(--yellow);color:#000;padding:0 14px}
+.big.none{font-size:48px}
+.notes{font-size:14px;margin-top:18px}
+.times{display:grid;grid-template-columns:1fr 1fr 1.3fr;margin-top:16px;border-top:3px solid var(--ink)}
+.times div{padding:10px 10px 0 0}
+.times dt{font-size:13px;color:var(--gray)}
+.times dd{margin:0;font-size:28px;font-weight:900;line-height:1.3}
+.times dd small{display:block;font-size:13px;font-weight:400}
+#freshnote{margin-top:12px;font-size:14px}
+
+footer{margin-top:48px;padding-bottom:28px}
+details{border-top:3px solid var(--ink)}
+details:last-of-type{border-bottom:3px solid var(--ink)}
+summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:19px;font-weight:900;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'＋';font-weight:400;font-size:24px}
+details[open]>summary::after{content:'－'}
+.inner{padding:0 0 18px;font-size:14px}
+.inner h3{font-size:16px;font-weight:900;margin:14px 0 4px}
+.inner p+p{margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:6px 0}
+th,td{text-align:right;padding:8px 0 8px 8px;border-bottom:1px solid var(--gray);vertical-align:top}
+th{font-weight:700}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td small{display:block;color:var(--gray)}
+.inner a{display:flex;align-items:center;min-height:48px;color:var(--ink);font-weight:700;text-underline-offset:4px;border-bottom:1px solid var(--gray)}
+.last{font-size:12px;color:var(--gray);margin-top:18px}
+
+@media (min-width:860px){
+  #zones{grid-template-columns:1fr 1fr;grid-template-rows:minmax(420px,1fr)}
+  .top,.block,.say,.bar{padding-left:32px;padding-right:32px}
+  .say{padding-top:24px}.say h2{font-size:20px}
+  .status{font-size:clamp(64px,7vw,104px)}
+  .quiet{font-size:26px}.meta{font-size:14px}
+  .bar strong{font-size:30px}
+  .block{font-size:24px;line-height:32px}
+}
+</style>
 </head>
-<body><p>網站暫停服務</p></body>
+<body>
+<div id="first">
+  <div id="failed" role="alert" hidden>策略需要確認，請看通知信</div>
+  <div id="stale" role="alert" hidden>資料可能過期，先不要照這頁動作<small id="stale-why"></small></div>
+  <header class="top"><h1>階梯警報器</h1><p id="topdate">資料讀取中</p></header>
+  <div id="zones">
+    <div class="zone" id="zone-TW"></div>
+    <div class="zone" id="zone-US"></div>
+  </div>
+</div>
+<main>
+  <section id="health" aria-labelledby="h-health">
+    <h2 id="h-health">策略還有效嗎？</h2>
+    <p class="big" id="health-word">—</p>
+    <p class="verdict" id="health-say"></p>
+    <div class="notes">
+      <p id="health-trial" hidden>還沒正式檢查，目前是試算。</p>
+      <p id="health-next"></p>
+      <p>只監控台股，美股沒有失效監控。</p>
+      <p class="gray" id="health-asof"></p>
+    </div>
+  </section>
+  <section aria-labelledby="h-fresh">
+    <h2 id="h-fresh">資料新不新</h2>
+    <dl class="times">
+      <div><dt>台股資料日</dt><dd id="d-TW">—</dd></div>
+      <div><dt>美股資料日</dt><dd id="d-US">—</dd></div>
+      <div><dt>產生時間（台北）</dt><dd><span id="d-gen">—</span><small id="d-clock"></small></dd></div>
+    </dl>
+    <p id="freshnote" role="status">正在讀取公開資料。</p>
+  </section>
+</main>
+<footer>
+  <section aria-label="更多資料">
+    <details>
+      <summary>紙上對照（影子紀錄）</summary>
+      <div class="inner">
+        <table><thead><tr><th>做法（台股 00631L）</th><th>淨值</th><th>累積</th></tr></thead><tbody id="shadow"></tbody></table>
+        <p class="gray" id="shadow-note"></p>
+      </div>
+    </details>
+    <details>
+      <summary>歷史績效</summary>
+      <div class="inner">
+        <p>兩張表是舊版做法的回測，和上面目前使用的做法不同。</p>
+        <p class="gray">每格上面是年化報酬，下面是期間最大跌幅。這是研究回測，不是實際帳戶績效。</p>
+        <h3>台股</h3><table><thead><tr><th></th><th>5 年</th><th>10 年</th><th>全歷史</th></tr></thead><tbody id="perf-TW"></tbody></table>
+        <h3>美股</h3><table><thead><tr><th></th><th>5 年</th><th>10 年</th><th>全歷史</th></tr></thead><tbody id="perf-US"></tbody></table>
+      </div>
+    </details>
+    <details>
+      <summary>管理</summary>
+      <div class="inner">
+        <p class="gray">只有本人能在 GitHub 操作，這個網頁不能改任何東西。</p>
+        <a href="https://github.com/ga564100/quant-backtest/tree/ops/strategy-switch" rel="noopener noreferrer">換策略（限本人）</a>
+      </div>
+    </details>
+  </section>
+  <p class="last">研究訊號，不是下單指令，不會自動交易。</p>
+</footer>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+const num=v=>typeof v==="number"&&Number.isFinite(v);
+const fmt=(v,d=0)=>num(v)?v.toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+const isDate=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+"T00:00:00Z"));
+const md=s=>isDate(s)?Number(s.slice(5,7))+"/"+Number(s.slice(8,10)):"—";
+const addDays=(s,n)=>new Date(Date.parse(s+"T00:00:00Z")+n*86400000).toISOString().slice(0,10);
+const nextWeekday=s=>{let d=addDays(s,1);while([0,6].includes(new Date(d+"T00:00:00Z").getUTCDay()))d=addDays(d,1);return d};
+function clock(zone,when=new Date()){const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(when).map(x=>[x.type,x.value]));
+return{date:p.year+"-"+p.month+"-"+p.day,time:p.hour+":"+p.minute}}
+
+const MARKET={TW:{name:"台股",held:["00631L"]},
+US:{name:"美股",held:["QQQ","QLD","TQQQ"]}};
+const ACTIONS=["HOLD","SELL_NEXT_SESSION","BUY_NEXT_SESSION"];
+
+/* A signal that is missing, malformed or self-contradictory is shown as unavailable; never fall back to the old stair signal. */
+function signal(d,id){
+const cs=d.currentSignals,m=MARKET[id];if(cs?.version!==2)return null;const s=cs[id];
+if(!s||!isDate(s.asOf)||!isDate(s.since)||s.since>s.asOf||s.asOf!==d.markets[id].dataAsOf)return null;
+if(!ACTIONS.includes(s.action)||typeof s.inMarket!=="boolean")return null;
+const t=s.targets,keys=m.held.concat("CASH");
+if(!t||Object.keys(t).length!==keys.length||!keys.every(k=>num(t[k])&&t[k]>=0&&t[k]<=100)||Math.abs(keys.reduce((a,k)=>a+t[k],0)-100)>.01)return null;
+const inNow=id==="TW"?t["00631L"]>0:t.QLD+t.TQQQ>0;
+if(inNow!==s.inMarket||(s.action==="SELL_NEXT_SESSION"&&s.inMarket)||(s.action==="BUY_NEXT_SESSION"&&!s.inMarket))return null;
+return s}
+
+function sentence(id,s){
+const tw=id==="TW",x=nextWeekday(s.asOf),now=clock(tw?"Asia/Taipei":"America/New_York");
+const passed=now.date>x||(now.date===x&&now.time>=(tw?"13:30":"16:00"));
+let what="不用動";
+if(s.action==="SELL_NEXT_SESSION")what=tw?"賣出 00631L":"賣出 QLD、TQQQ，留現金 "+s.targets.CASH+"%";
+if(s.action==="BUY_NEXT_SESSION")what=tw?"買回 00631L":"買回 QLD "+s.targets.QLD+"%、TQQQ "+s.targets.TQQQ+"%";
+const act=s.action!=="HOLD";let text;
+if(passed)text=md(x)+(act?" 該"+what+"，已過時點，請自行確認":" 的收盤資料還沒進來，先照目前配置");
+else if(!tw)text="下一個美股交易日"+what;
+else text=(now.date===x?"今天":addDays(now.date,1)===x?"明天":md(x)+" ")+what;
+const basis="依 "+md(s.asOf)+" 收盤"+(passed?"":"，"+(tw?"":"美股 "+md(x)+"，")+"遇休市日順延");
+return{act,text,basis}}
+
+function zone(id,s,old){
+const z=$("zone-"+id),m=MARKET[id];z.replaceChildren();
+if(!s){const box=el("div","missing");box.append(el("h2",null,m.name),el("p","status","資料未取得"),el("p",null,"目前不顯示部位，也不判斷要不要動。"));z.append(box);return}
+const a=sentence(id,s);
+if(a.act&&!old){const bar=el("div","bar");bar.append(el("strong",null,a.text),el("span",null,a.basis));z.append(bar)}
+const field=el("div","field"),blocks=el("div","blocks"),say=el("div","say");
+m.held.concat("CASH").forEach((k,i)=>{const w=s.targets[k];if(!w)return;const b=el("div","block "+(k==="CASH"?"cash":["hold","hold2","hold3"][i]));b.style.flexGrow=w;if(w<=10)b.classList.add("thin");b.append(el("span",null,(k==="CASH"?"現金":k)+" "+w+"%"));blocks.append(b)});
+const status=id==="TW"?(s.inMarket?"持有 00631L":"空手"):(s.inMarket?"滿倉":"減碼中");
+say.append(el("h2",null,m.name+(!old&&a.act?"，成交後的配置":"")),el("p","status",status));
+if(!old&&!a.act)say.append(el("p","quiet",a.text),el("p","meta",a.basis));
+if(old)say.append(el("p","meta","依 "+md(s.asOf)+" 收盤"));
+field.append(blocks,say);z.append(field)}
+
+const VERDICT={FAILED:["失效","先不要自己換，請看通知信。"],PENDING:["待確認","先照目前做法，不用換。"],VALID:["有效","照目前做法，不用換。"]};
+/* Any missing, unexpected or invalid field makes the whole block unavailable. */
+function healthy(h,dataAsOf){
+const exact=(o,keys)=>!!o&&typeof o==="object"&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
+if(!exact(h,["version","scope","asOf","annual"]))return false;
+const a=h.annual;
+if(h.version!==3||h.scope!=="TW"||!isDate(h.asOf)||h.asOf>dataAsOf||!exact(a,["state","lastCheck","nextCheck"]))return false;
+return Object.hasOwn(VERDICT,a.state)&&(a.lastCheck===null||isDate(a.lastCheck))&&isDate(a.nextCheck)}
+
+function health(h,dataAsOf){
+const word=$("health-word"),say=$("health-say"),trial=$("health-trial"),next=$("health-next"),asof=$("health-asof");
+const ok=healthy(h,dataAsOf);
+$("failed").hidden=!(ok&&h.annual.state==="FAILED");
+if(!ok){word.className="big none";word.textContent="資料未取得";say.textContent="目前不能判定策略是否有效。";trial.hidden=true;next.textContent="";asof.textContent="";return}
+const a=h.annual;
+word.className="big "+a.state;word.textContent=VERDICT[a.state][0];say.textContent=VERDICT[a.state][1];
+trial.hidden=a.lastCheck!==null;
+next.textContent="每年檢查一次，下次 "+a.nextCheck.slice(0,4)+"/"+Number(a.nextCheck.slice(5,7));
+asof.textContent="統計到 "+h.asOf+"。"}
+
+function shadow(sh){
+const body=$("shadow"),note=$("shadow-note");body.replaceChildren();
+if(!sh?.nav){note.textContent="尚未開始累積。";return}
+for(const[k,label]of[["OLD","原版策略"],["ALT1","對照策略甲"],["ALT2","對照策略乙"],["HOLD","長抱不動"]]){
+const v=sh.nav[k],r=body.insertRow();r.insertCell().textContent=label;r.insertCell().textContent=fmt(v,4);r.insertCell().textContent=num(v)?(v>=1?"+":"")+fmt((v-1)*100,2)+"%":"—"}
+note.textContent="起算日 "+sh.base+" 淨值為 1。已累積 "+sh.days+" 個交易日，截至 "+sh.last+(sh.lateRows>0?"，其中 "+sh.lateRows+" 筆是補寫":"")+"。樣本太少，先別下結論；只用來對照，不影響進出場。"}
+
+function performance(id,market){
+const body=$("perf-"+id);body.replaceChildren();
+const rows=id==="TW"?[["OLD","原版策略"],["REF","對照組"],["HOLD","長抱 00631L"]]:[["OLD","舊版策略"],["REF","對照組"],["HOLD","長抱 QLD"]];
+for(const[k,label]of rows){const r=body.insertRow();r.insertCell().textContent=label;
+for(const w of["5Y","10Y","FULL"]){const v=market?.performance?.[k]?.[w],c=r.insertCell();if(num(v?.cagr)&&num(v?.mdd))c.append(fmt(v.cagr*100,1)+"%",el("small",null,fmt(v.mdd*100,1)+"%"));else c.textContent="—"}}}
+
+let snapshot=null,first=true;
+function paint(d){
+if(d?.schema!=="STAIR_PUBLIC_OBSERVATION_V1"||d.mode!=="OBSERVATION_ONLY"||d.livePitCertified!==false||d.automaticTrading!==false||d.privatePolicyWriteEnabled!==false||!d.markets?.TW||!d.markets?.US)throw Error("資料未通過公開觀察格式驗證");
+const t=Date.parse(d.generatedAtUtc);if(!Number.isFinite(t)||t>Date.now()+1800000)throw Error("主庫版本時間異常");
+// Stale when the monitor reports a missed session, or the snapshot is older than 30h (Tue-Fri) / 78h (other days).
+const lagging=["TW","US"].filter(k=>typeof d.markets[k].lagTradingSessions==="number"&&d.markets[k].lagTradingSessions>0);
+const wd=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Taipei",weekday:"short"}).format(new Date());
+const limitHours=["Tue","Wed","Thu","Fri"].includes(wd)?30:78;
+const old=Date.now()-t>limitHours*3600000||lagging.length>0;
+const why=lagging.length?lagging.map(k=>MARKET[k].name).join("、")+"資料落後最新交易日。":"超過 "+limitHours+" 小時沒有更新。";
+$("stale").hidden=!old;$("stale-why").textContent=old?why:"";
+const sig={TW:signal(d,"TW"),US:signal(d,"US")};
+for(const id of["TW","US"]){zone(id,sig[id],old);$("d-"+id).textContent=md(d.markets[id].dataAsOf);performance(id,d.markets[id])}
+$("topdate").textContent="資料日：台股 "+md(d.markets.TW.dataAsOf)+"，美股 "+md(d.markets.US.dataAsOf);
+const g=clock("Asia/Taipei",new Date(t));$("d-gen").textContent=md(g.date);$("d-clock").textContent=g.time;
+$("freshnote").textContent=old?"資料可能過期："+why+"請等更新後再看。":"沒有超過更新時限，也沒有漏掉交易日。";
+health(d.strategyHealth,d.markets.TW.dataAsOf);shadow(d.shadowLog);
+if(first){first=false;$("zones").classList.add("grow");setTimeout(()=>$("zones").classList.remove("grow"),600)}}
+
+function fail(){
+snapshot=null;$("stale").hidden=false;$("stale-why").textContent="資料抓不到或沒有通過檢查。";
+for(const id of["TW","US"]){zone(id,null,true);$("d-"+id).textContent="—";performance(id,null)}
+$("topdate").textContent="資料未取得";$("d-gen").textContent="—";$("d-clock").textContent="";
+$("freshnote").textContent="公開資料讀取失敗或驗證不通過，目前不能判定任何狀態。";health(null);shadow(null)}
+
+async function refresh(){try{const r=await fetch("./snapshot.json",{cache:"no-store",credentials:"omit"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();paint(d);snapshot=d}catch(e){console.warn(e);fail()}}
+const repaint=()=>{if(!snapshot)return;try{paint(snapshot)}catch(e){console.warn(e);fail()}};
+refresh();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+setInterval(repaint,60000);
+})();
+</script>
+</body>
 </html>
