@@ -1,0 +1,183 @@
+{
+  "automaticTrading": false,
+  "currentSignals": {
+    "TW": {
+      "action": "HOLD",
+      "asOf": "2026-12-24",
+      "inMarket": false,
+      "since": "2026-12-01",
+      "targets": {
+        "00631L": 0,
+        "CASH": 100
+      }
+    },
+    "US": {
+      "action": "HOLD",
+      "asOf": "2026-12-23",
+      "inMarket": false,
+      "since": "2026-11-13",
+      "targets": {
+        "CASH": 40,
+        "QLD": 0,
+        "QQQ": 60,
+        "TQQQ": 0
+      }
+    },
+    "version": 2
+  },
+  "generatedAtUtc": "2026-12-24T10:18:55.473433+00:00",
+  "livePitCertified": false,
+  "markets": {
+    "TW": {
+      "calendarExceptionResearch": false,
+      "currentVerification": "NOT_BOOTSTRAPPED",
+      "dataAsOf": "2026-12-24",
+      "etf": "00631L",
+      "etfPrice": {
+        "asOf": "2026-12-24",
+        "lastClose": 23.46
+      },
+      "formalAlarm": "NOT_CERTIFIED",
+      "lagTradingSessions": 0,
+      "observationStatus": "LATEST_ASOF_OBSERVATION",
+      "ownerObservedPolicy": null,
+      "ownerObservedRevision": null,
+      "performance": {
+        "HOLD": {
+          "10Y": {
+            "cagr": 0.35748132,
+            "mdd": -0.55143668
+          },
+          "5Y": {
+            "cagr": 0.29506492,
+            "mdd": -0.55143668
+          },
+          "FULL": {
+            "cagr": 0.30573755,
+            "mdd": -0.55143668
+          }
+        },
+        "OLD": {
+          "10Y": {
+            "cagr": 0.39885547,
+            "mdd": -0.49295775
+          },
+          "5Y": {
+            "cagr": 0.41375164,
+            "mdd": -0.49295775
+          },
+          "FULL": {
+            "cagr": 0.34344679,
+            "mdd": -0.49295775
+          }
+        },
+        "REF": {
+          "10Y": {
+            "cagr": 0.27389527,
+            "mdd": -0.40526991
+          },
+          "5Y": {
+            "cagr": 0.23246128,
+            "mdd": -0.40526991
+          },
+          "FULL": {
+            "cagr": 0.23483225,
+            "mdd": -0.40526991
+          }
+        }
+      },
+      "researchAvailable": true,
+      "stairSignal": null,
+      "verifiedCurrent": null
+    },
+    "US": {
+      "calendarExceptionResearch": false,
+      "currentVerification": "NOT_BOOTSTRAPPED",
+      "dataAsOf": "2026-12-23",
+      "etf": "QLD",
+      "etfPrice": {
+        "asOf": "2026-12-23",
+        "lastClose": 77.05
+      },
+      "formalAlarm": "NOT_CERTIFIED",
+      "lagTradingSessions": 0,
+      "observationStatus": "LATEST_ASOF_OBSERVATION",
+      "ownerObservedPolicy": null,
+      "ownerObservedRevision": null,
+      "performance": {
+        "HOLD": {
+          "10Y": {
+            "cagr": 0.30321772,
+            "mdd": -0.63684475
+          },
+          "5Y": {
+            "cagr": 0.11939087,
+            "mdd": -0.63395229
+          },
+          "FULL": {
+            "cagr": 0.23703954,
+            "mdd": -0.83128872
+          }
+        },
+        "OLD": {
+          "10Y": {
+            "cagr": 0.26897905,
+            "mdd": -0.60092014
+          },
+          "5Y": {
+            "cagr": 0.10037281,
+            "mdd": -0.59774156
+          },
+          "FULL": {
+            "cagr": 0.22542652,
+            "mdd": -0.65530438
+          }
+        },
+        "REF": {
+          "10Y": {
+            "cagr": 0.22730727,
+            "mdd": -0.47588928
+          },
+          "5Y": {
+            "cagr": 0.10691977,
+            "mdd": -0.4729339
+          },
+          "FULL": {
+            "cagr": 0.18509537,
+            "mdd": -0.67106018
+          }
+        }
+      },
+      "researchAvailable": true,
+      "stairSignal": null,
+      "verifiedCurrent": null
+    }
+  },
+  "mode": "OBSERVATION_ONLY",
+  "privatePolicyWriteEnabled": false,
+  "publishedFrom": "PRIVATE_MAIN_VERIFIED_OBSERVATION",
+  "schema": "STAIR_PUBLIC_OBSERVATION_V1",
+  "shadowLog": {
+    "base": "2026-11-03",
+    "days": 33,
+    "last": "2026-12-18",
+    "lateRows": 33,
+    "nav": {
+      "ALT1": 0.7544,
+      "ALT2": 0.7802,
+      "HOLD": 0.7557,
+      "OLD": 0.9091
+    }
+  },
+  "snapshotId": "99db829a16d5cbab9738290b",
+  "strategyHealth": {
+    "annual": {
+      "lastCheck": null,
+      "nextCheck": "2027-01-01",
+      "state": "VALID"
+    },
+    "asOf": "2026-12-24",
+    "scope": "TW",
+    "version": 3
+  }
+}
