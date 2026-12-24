@@ -175,15 +175,19 @@ return{date:p.year+"-"+p.month+"-"+p.day,time:p.hour+":"+p.minute}}
 const MARKET={TW:{name:"台股",held:["00631L"]},
 US:{name:"美股",held:["QQQ","QLD","TQQQ"]}};
 const ACTIONS=["HOLD","SELL_NEXT_SESSION","BUY_NEXT_SESSION"];
+const ADJUST="REBALANCE_NEXT_SESSION";
+/* Taiwan may also hold a fixed share of the fund with the rest in cash. */
+const partial=(id,t)=>id==="TW"&&t["00631L"]===70&&t.CASH===30;
 
 /* A signal that is missing, malformed or self-contradictory is shown as unavailable; never fall back to the old stair signal. */
 function signal(d,id){
 const cs=d.currentSignals,m=MARKET[id];if(cs?.version!==2)return null;const s=cs[id];
 if(!s||!isDate(s.asOf)||!isDate(s.since)||s.since>s.asOf||s.asOf!==d.markets[id].dataAsOf)return null;
-if(!ACTIONS.includes(s.action)||typeof s.inMarket!=="boolean")return null;
+if((!ACTIONS.includes(s.action)&&s.action!==ADJUST)||typeof s.inMarket!=="boolean")return null;
 const t=s.targets,keys=m.held.concat("CASH");
 if(!t||Object.keys(t).length!==keys.length||!keys.every(k=>num(t[k])&&t[k]>=0&&t[k]<=100)||Math.abs(keys.reduce((a,k)=>a+t[k],0)-100)>.01)return null;
 const inNow=id==="TW"?t["00631L"]>0:t.QLD+t.TQQQ>0;
+if(partial(id,t)?!(s.inMarket&&(s.action==="HOLD"||s.action===ADJUST)):(s.action===ADJUST||(id==="TW"&&t["00631L"]!==0&&t["00631L"]!==100)))return null;
 if(inNow!==s.inMarket||(s.action==="SELL_NEXT_SESSION"&&s.inMarket)||(s.action==="BUY_NEXT_SESSION"&&!s.inMarket))return null;
 return s}
 
@@ -192,6 +196,7 @@ const tw=id==="TW",x=nextWeekday(s.asOf),now=clock(tw?"Asia/Taipei":"America/New
 const passed=now.date>x||(now.date===x&&now.time>=(tw?"13:30":"16:00"));
 let what="不用動";
 if(s.action==="SELL_NEXT_SESSION")what=tw?"賣出 00631L":"賣出 QLD、TQQQ，留現金 "+s.targets.CASH+"%";
+if(s.action===ADJUST)what="把 00631L 調到 "+s.targets["00631L"]+"%";
 if(s.action==="BUY_NEXT_SESSION")what=tw?"買回 00631L":"買回 QLD "+s.targets.QLD+"%、TQQQ "+s.targets.TQQQ+"%";
 const act=s.action!=="HOLD";let text;
 if(passed)text=md(x)+(act?" 該"+what+"，已過時點，請自行確認":" 的收盤資料還沒進來，先照目前配置");
